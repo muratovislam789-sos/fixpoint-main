@@ -1,0 +1,12 @@
+{% load static %}
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}FixPoint — ремонт техники{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head>
+<body><header class="topbar"><div class="container nav-row">
+  <a class="logo" href="{% url 'home' %}">FixPoint <span>Сервис техники</span></a>
+  <nav class="nav-links"><a href="{% url 'home' %}">Главная</a>
+    {% if user.is_authenticated %}{% if user.is_staff %}<a href="{% url 'staff_dashboard' %}">Панель мастера</a><a href="{% url 'staff_request_list' %}">Все заявки</a>{% else %}<a href="{% url 'dashboard' %}">Кабинет</a><a href="{% url 'request_list' %}">Мои заявки</a>{% endif %}<form action="{% url 'logout' %}" method="post" class="logout-form">{% csrf_token %}<button type="submit" class="link-button">Выйти</button></form>
+    {% else %}<a href="{% url 'login' %}">Войти</a><a class="nav-register" href="{% url 'register' %}">Регистрация</a>{% endif %}
+  </nav></div></header>
+<main class="container main-content">{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="container">FixPoint · сервис ремонта техники</div></footer></body></html>
+

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}FixPoint — ремонт техники{% endblock %}
+{% block content %}
+<section class="home-intro"><p class="kicker">СЕРВИСНЫЙ ЦЕНТР</p><h1>Ремонт техники<br><span>без лишних сложностей</span></h1><p class="lead">Оформите заявку, опишите неисправность и следите за ходом ремонта в личном кабинете.</p>
+{% if user.is_authenticated %}{% if user.is_staff %}<a class="button" href="{% url 'staff_dashboard' %}">Открыть панель мастера</a>{% else %}<a class="button" href="{% url 'request_create' %}">Создать заявку</a>{% endif %}{% else %}<a class="button" href="{% url 'register' %}">Оставить заявку</a><a class="button button-secondary" href="{% url 'login' %}">Войти</a>{% endif %}</section>
+<section class="home-columns"><article class="simple-card"><span class="number">01</span><h2>Опишите проблему</h2><p>Выберите устройство и расскажите, что случилось.</p></article><article class="simple-card"><span class="number">02</span><h2>Дождитесь диагностики</h2><p>Мастер проверит технику и сообщит стоимость.</p></article><article class="simple-card"><span class="number">03</span><h2>Следите за статусом</h2><p>История заявки и комментарии доступны в кабинете.</p></article></section>
+<section class="note-box"><strong>Обратите внимание:</strong> заявки появятся после отправки клиентами.</section>
+{% endblock %}
+

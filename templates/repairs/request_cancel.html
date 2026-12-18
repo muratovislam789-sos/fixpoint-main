@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Отменить заявку — FixPoint{% endblock %}
+{% block content %}<section class="form-page narrow panel"><h1>Отменить заявку?</h1><p>Заявка {{ repair.ticket_number }} на устройство {{ repair.device_model }} будет помечена как отменённая.</p><form method="post" class="inline-actions">{% csrf_token %}<a class="button button-secondary" href="{% url 'request_detail' repair.pk %}">Вернуться</a><button class="button button-red" type="submit">Отменить заявку</button></form></section>{% endblock %}
+
